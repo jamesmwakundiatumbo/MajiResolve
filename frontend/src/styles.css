@@ -1,0 +1,108 @@
+/*
+ * MajiResolve visual design.
+ *
+ * - CSS selectors and reusable classes.
+ * - The box model, spacing, borders and backgrounds.
+ * - Responsive Bootstrap layout supported by a small custom stylesheet.
+ * - Accessibility through visible keyboard focus.
+ */
+
+/* Define reusable project colours as CSS custom properties. */
+:root {
+    --maji-primary: #0b63ce;
+    --maji-deep: #073b74;
+    --maji-soft: #edf6ff;
+    --maji-text: #1f2937;
+}
+
+/* Apply the page-wide font colour and background. */
+body {
+    background: #f5f8fb;
+    color: var(--maji-text);
+    min-height: 100vh;
+}
+
+/* Give the public home page a soft water-inspired background. */
+.hero-section {
+    background:
+        radial-gradient(circle at top right, rgba(13, 110, 253, 0.18), transparent 32%),
+        linear-gradient(135deg, #ffffff 0%, var(--maji-soft) 100%);
+}
+
+/* Add a subtle border to the main workflow card. */
+.hero-card {
+    border-top: 5px solid var(--maji-primary) !important;
+}
+
+/* Space the numbered workflow clearly. */
+.workflow-list li {
+    margin-bottom: 0.8rem;
+    padding-left: 0.3rem;
+}
+
+/* Create the numbered circles used by the role cards. */
+.role-number {
+    align-items: center;
+    background: var(--maji-primary);
+    border-radius: 50%;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 1.1rem;
+    font-weight: 700;
+    height: 2.75rem;
+    justify-content: center;
+    width: 2.75rem;
+}
+
+/* Lift role cards slightly when a pointer hovers over them. */
+.role-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Distinguish the ministry overlay from the three operational roles. */
+.ministry-card {
+    border-left: 6px solid var(--maji-deep) !important;
+    background:
+        linear-gradient(135deg, #ffffff 0%, #f3f7fb 100%);
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Limit authentication pages to a readable width. */
+.auth-page {
+    max-width: 540px;
+}
+
+/* Limit long data-entry pages without harming mobile responsiveness. */
+.narrow-page {
+    max-width: 820px;
+}
+
+/* Preserve line breaks entered in incident descriptions. */
+.pre-wrap {
+    white-space: pre-wrap;
+}
+
+/* Improve keyboard visibility for accessibility. */
+:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, 0.35);
+    outline-offset: 2px;
+}
+
+/* Give timeline items a visual guide. */
+.timeline {
+    padding-left: 1.25rem;
+}
+
+/* Improve readability on small devices. */
+@media (max-width: 575.98px) {
+    .display-3 {
+        font-size: 2.6rem;
+    }
+
+    .hero-section .btn-lg {
+        width: 100%;
+    }
+}
